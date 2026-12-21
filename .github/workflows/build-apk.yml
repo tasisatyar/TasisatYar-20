@@ -1,0 +1,41 @@
+name: Build TasisatYar 16
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and check version
+        run: |
+          test "$(ls *.zip | wc -l)" = "1"
+          mkdir work
+          unzip -q *.zip -d work
+          grep -n "versionName" work/app/build.gradle.kts
+          grep -q "1.21.1-v21" work/app/build.gradle.kts
+          echo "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" | base64 -d > work/app/debug.keystore
+          ls -l work/app/debug.keystore
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build APK
+        working-directory: work
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TasisatYar-APK
+          path: work/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
